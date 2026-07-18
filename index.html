@@ -1,0 +1,1496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>GharBadlo — AI Room Makeover</title>
+<meta name="description" content="Upload your room photo and get an AI-powered makeover plan with live shopping links to Amazon, Flipkart, Meesho and more — within your budget.">
+<meta name="description" content="Upload your room photo and get a complete makeover plan with live shopping links to Amazon, Flipkart, Meesho and more — within your budget.">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  --ink:#0F0D0A;--paper:#FAF8F4;--cream:#F2EDE4;--warm:#E8E0D2;
+  --saffron:#E8611A;--safdim:rgba(232,97,26,.1);
+  --jade:#1A7A4A;--jadedim:rgba(26,122,74,.1);
+  --gold:#C9960C;--golddim:rgba(201,150,12,.12);
+  --border:#E0D8CC;--border2:#CCC0AE;
+  --tx2:#5A5248;--tx3:#9A9088;
+  --rd:#B41E1E;
+}
+html{scroll-behavior:smooth}
+html,body{min-height:100%;background:var(--paper);font-family:"DM Sans",sans-serif;color:var(--ink)}
+/* Header */
+.hdr{padding:14px 20px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);background:var(--paper);position:sticky;top:0;z-index:50;backdrop-filter:blur(10px);background:rgba(250,248,244,.92)}
+/* ── Header ── */
+.hdr{padding:14px 20px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:50;backdrop-filter:blur(12px);background:rgba(250,248,244,.92)}
+.logo{display:flex;align-items:center;gap:9px}
+.logo-box{width:36px;height:36px;background:var(--ink);border-radius:9px;display:flex;align-items:center;justify-content:center;font-family:"Playfair Display",serif;font-size:17px;color:var(--paper);font-weight:900}
+.logo-box{width:36px;height:36px;background:var(--ink);border-radius:9px;display:flex;align-items:center;justify-content:center;font-family:"Playfair Display",serif;font-size:17px;color:var(--paper);font-weight:900;transition:transform .3s}
+.logo:hover .logo-box{transform:rotate(-6deg) scale(1.05)}
+.logo-name{font-family:"Playfair Display",serif;font-size:18px;font-weight:700;letter-spacing:-.3px}
+.logo-tag{font-size:10px;color:var(--tx3);display:block;margin-top:-2px}
+.ai-badge{font-size:11px;font-weight:600;color:var(--saffron);background:var(--safdim);border:1px solid rgba(232,97,26,.2);padding:4px 10px;border-radius:20px;display:flex;align-items:center;gap:5px}
+.ai-dot{width:6px;height:6px;border-radius:50%;background:var(--saffron);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+/* Hero */
+.hero{text-align:center;padding:32px 20px 28px;background:linear-gradient(180deg,var(--cream),var(--paper));border-bottom:1px solid var(--border)}
+/* ── Hero ── */
+.hero{text-align:center;padding:36px 20px 30px;background:linear-gradient(180deg,var(--cream) 0%,var(--paper) 100%);border-bottom:1px solid var(--border);position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;top:-60px;right:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(232,97,26,.08),transparent 70%);pointer-events:none}
+.hero::after{content:"";position:absolute;bottom:-40px;left:-40px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,rgba(26,122,74,.06),transparent 70%);pointer-events:none}
+.hero-eye{font-size:10px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--saffron);margin-bottom:10px}
+.hero h1{font-family:"Playfair Display",serif;font-size:clamp(26px,5.5vw,40px);font-weight:900;line-height:1.15;letter-spacing:-.5px;margin-bottom:10px}
+.hero h1{font-family:"Playfair Display",serif;font-size:clamp(26px,5.5vw,40px);font-weight:900;line-height:1.15;letter-spacing:-.5px;margin-bottom:10px;position:relative}
+.hero h1 em{font-style:normal;color:var(--saffron)}
+.hero p{font-size:14px;color:var(--tx2);line-height:1.65;max-width:440px;margin:0 auto}
+.hero p{font-size:14px;color:var(--tx2);line-height:1.65;max-width:440px;margin:0 auto;position:relative}
+/* Main */
+/* ── Main ── */
+.main{max-width:680px;margin:0 auto;padding:24px 16px 80px}
+/* API Key Section */
+.api-section{background:var(--cream);border:1.5px solid var(--border);border-radius:14px;padding:16px;margin-bottom:20px;transition:border-color .2s}
+.api-section.ok{border-color:var(--jade);background:rgba(26,122,74,.05)}
+.api-hdr{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.api-hdr-txt{font-size:13px;font-weight:600;color:var(--ink)}
+.api-hdr-badge{font-size:10px;font-weight:600;padding:2px 8px;border-radius:10px}
+.api-hdr-badge.need{background:rgba(232,97,26,.12);color:var(--saffron)}
+.api-hdr-badge.set{background:rgba(26,122,74,.12);color:var(--jade)}
+.api-desc{font-size:11px;color:var(--tx3);line-height:1.5;margin-bottom:10px}
+.api-desc a{color:var(--saffron);text-decoration:none;font-weight:600}
+.api-desc a:hover{text-decoration:underline}
+.api-row{display:flex;gap:8px}
+.api-input{flex:1;padding:10px 13px;border-radius:9px;border:1.5px solid var(--border);background:var(--paper);font-size:13px;font-family:"DM Sans",sans-serif;color:var(--ink);outline:none;transition:border-color .18s}
+.api-input:focus{border-color:var(--saffron)}
+.api-input::placeholder{color:var(--tx3)}
+.api-save{padding:10px 18px;border-radius:9px;background:var(--ink);color:var(--paper);border:none;font-size:12px;font-weight:600;font-family:"DM Sans",sans-serif;cursor:pointer;transition:all .18s;white-space:nowrap}
+.api-save:hover{background:#333}
+.api-save:active{transform:scale(.97)}
+.api-status{font-size:11px;margin-top:8px;display:flex;align-items:center;gap:5px}
+.api-status.ok{color:var(--jade)}
+.api-status.err{color:var(--rd)}
+/* Labels */
+.slbl{font-size:10px;font-weight:700;letter-spacing:.9px;text-transform:uppercase;color:var(--tx3);margin-bottom:8px;margin-top:22px}
+/* Upload */
+.upload{border:2px dashed var(--border2);border-radius:18px;background:var(--cream);padding:32px 20px;text-align:center;cursor:pointer;transition:all .2s;position:relative;overflow:hidden}
+.upload:hover,.upload.drag{border-color:var(--saffron);background:var(--safdim)}
+.upload.filled{border-style:solid;padding:0;cursor:default}
+/* ── Upload ── */
+.upload{border:2px dashed var(--border2);border-radius:18px;background:var(--cream);padding:32px 20px;text-align:center;cursor:pointer;transition:all .25s;position:relative;overflow:hidden}
+.upload:hover,.upload.drag{border-color:var(--saffron);background:var(--safdim);transform:scale(1.005)}
+.upload.filled{border-style:solid;padding:0;cursor:default;transform:none}
+.upload-ico{font-size:36px;margin-bottom:10px;display:block}
+.upload h3{font-size:16px;font-weight:600;margin-bottom:5px}
+.upload p{font-size:12px;color:var(--tx3);line-height:1.5}
+.prev-img{width:100%;border-radius:16px;display:block;max-height:300px;object-fit:cover}
+/* Options grid */
+/* ── Options ── */
+.opt-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+@media(max-width:380px){.opt-grid{grid-template-columns:repeat(2,1fr)}}
+.opt{padding:11px 8px;border-radius:11px;border:1.5px solid var(--border);background:var(--paper);text-align:center;cursor:pointer;transition:all .18s;position:relative}
+.opt:hover{border-color:var(--border2);background:var(--cream)}
+.opt:active{transform:scale(.96)}
+.opt.on{border-color:var(--saffron);background:var(--safdim)}
+.opt-v{font-size:13px;font-weight:700;color:var(--ink);display:block;margin-bottom:2px}
+.opt-l{font-size:10px;color:var(--tx3)}
+.opt.on .opt-v{color:var(--saffron)}
+.opt-tag{display:block;font-size:9px;font-weight:700;color:var(--jade);margin-top:2px}
+/* Chips */
+/* ── Chips ── */
+.chips{display:flex;gap:7px;overflow-x:auto;padding-bottom:3px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex-shrink:0;padding:7px 14px;border-radius:20px;border:1.5px solid var(--border);background:var(--paper);font-size:12px;font-weight:500;color:var(--tx2);cursor:pointer;transition:all .18s;white-space:nowrap}
+.chip:hover{border-color:var(--border2);background:var(--cream)}
+.chip.on{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+.chip-sm{flex-shrink:0;padding:6px 12px;border-radius:20px;border:1.5px solid var(--border);background:var(--paper);font-size:12px;font-weight:500;color:var(--tx2);cursor:pointer;transition:all .18s;white-space:nowrap}
+.chip-sm:hover{border-color:var(--border2)}
+.chip-sm.on{border-color:var(--saffron);background:var(--safdim);color:var(--saffron)}
+/* Textarea */
+/* ── Textarea ── */
+.notes{width:100%;background:var(--cream);border:1.5px solid var(--border);border-radius:11px;padding:11px 14px;font-size:13px;color:var(--ink);font-family:"DM Sans",sans-serif;resize:none;outline:none;transition:border-color .18s;line-height:1.5}
+.notes:focus{border-color:var(--saffron)}
+.notes::placeholder{color:var(--tx3)}
+/* CTA Button */
+/* ── CTA ── */
+.cta{width:100%;padding:15px;border-radius:13px;background:var(--ink);color:var(--paper);border:none;font-size:15px;font-weight:700;font-family:"DM Sans",sans-serif;cursor:pointer;margin-top:24px;display:flex;align-items:center;justify-content:center;gap:8px;transition:all .18s;letter-spacing:-.2px;position:relative;overflow:hidden}
+.cta::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.1),transparent);transform:translateX(-100%);transition:transform .6s}
+.cta::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.08),transparent);transform:translateX(-100%);transition:transform .6s}
+.cta:hover::before{transform:translateX(100%)}
+.cta:active{transform:scale(.98)}
+.cta:disabled{background:#C8C0B4;cursor:not-allowed;transform:none}
+.cta:disabled::before{display:none}
+.cta.busy{background:var(--saffron)}
+/* Loader */
+/* ── Loader ── */
+.loader{display:none;text-align:center;padding:36px 20px;margin-top:16px}
+.loader.on{display:block}
+.spin{width:40px;height:40px;border:3px solid var(--warm);border-top-color:var(--saffron);border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 14px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.load-t{font-size:14px;font-weight:500;color:var(--tx2);margin-bottom:5px}
+.load-s{font-size:12px;color:var(--tx3)}
+.steps-list{margin-top:14px;display:flex;flex-direction:column;gap:5px;max-width:220px;margin-left:auto;margin-right:auto}
+.step-row{font-size:11px;color:var(--tx3);display:flex;align-items:center;gap:7px;opacity:.4;transition:opacity .3s}
+.step-row.act{opacity:1;color:var(--saffron)}
+.steps-list{margin-top:14px;display:flex;flex-direction:column;gap:5px;max-width:240px;margin-left:auto;margin-right:auto}
+.step-row{font-size:11px;color:var(--tx3);display:flex;align-items:center;gap:7px;opacity:.4;transition:all .3s}
+.step-row.act{opacity:1;color:var(--saffron);transform:translateX(4px)}
+.step-row.done{opacity:.65;color:var(--jade)}
+/* Error */
+/* ── Error ── */
+.err{background:rgba(180,30,30,.07);border:1px solid rgba(180,30,30,.2);border-radius:11px;padding:13px 15px;font-size:13px;color:#9A1A1A;margin-top:14px;display:none}
+.err.on{display:block}
+/* Results */
+.results{margin-top:24px;display:none;animation:fadein .35s ease}
+.results.on{display:block}
+@keyframes fadein{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+/* ── Results ── */
+.results{margin-top:24px;display:none}
+.results.on{display:block;animation:fadein .4s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+/* Result Cards */
+.rcard{background:var(--paper);border:1px solid var(--border);border-radius:18px;overflow:hidden;margin-bottom:16px;box-shadow:0 1px 4px rgba(0,0,0,.03)}
+/* ── Cards ── */
+.rcard{background:var(--paper);border:1px solid var(--border);border-radius:18px;overflow:hidden;margin-bottom:16px;box-shadow:0 1px 4px rgba(0,0,0,.03);transition:box-shadow .25s}
+.rcard:hover{box-shadow:0 3px 16px rgba(0,0,0,.06)}
+.rcard-hdr{padding:16px 18px;border-bottom:1px solid var(--border);display:flex;align-items:flex-start;gap:11px}
+.rcard-ico{width:42px;height:42px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.rcard-title{font-size:14px;font-weight:700;color:var(--ink);margin-bottom:2px}
+.rcard-sub{font-size:11px;color:var(--tx3);line-height:1.4}
+.rcard-body{padding:16px 18px}
+/* Analysis */
+/* ── Analysis ── */
+.analysis{background:var(--cream);border-radius:11px;padding:14px;font-size:13px;color:var(--tx2);line-height:1.65;border-left:3px solid var(--saffron);margin-bottom:12px}
+.analysis strong{color:var(--ink)}
+.free-tip{background:var(--golddim);border:1px solid rgba(201,150,12,.2);border-radius:10px;padding:11px 13px;font-size:12px;color:var(--tx2);line-height:1.6;display:flex;gap:8px;margin-top:10px}
+.avoid-box{background:rgba(180,30,30,.07);border:1px solid rgba(180,30,30,.15);border-radius:10px;padding:11px 13px;font-size:12px;color:#8A1A1A;display:flex;gap:7px;margin-top:8px}
+/* Budget bar */
+/* ── Budget bar ── */
+.bbar-wrap{margin-bottom:10px}
+.bbar-row{display:flex;justify-content:space-between;font-size:12px;margin-bottom:5px}
+.bbar-track{height:7px;background:var(--warm);border-radius:4px;overflow:hidden}
+.bbar-fill{height:100%;border-radius:4px;background:linear-gradient(90deg,var(--jade),var(--saffron));transition:width .6s ease}
+.bbar-fill{height:100%;border-radius:4px;background:linear-gradient(90deg,var(--jade),var(--saffron));transition:width .8s ease}
+.bbar-meta{display:flex;justify-content:space-between;font-size:11px;color:var(--tx3);margin-top:5px}
+/* Item list */
+/* ── Item list ── */
+.item-list{display:flex;flex-direction:column;gap:9px}
+.item{background:var(--cream);border:1px solid var(--border);border-radius:13px;overflow:hidden;transition:all .25s}
+.item:hover{box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.item-hdr{padding:12px 15px;display:flex;align-items:center;gap:9px;cursor:pointer;user-select:none}
+.item-num{width:26px;height:26px;border-radius:7px;background:var(--ink);color:var(--paper);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.item-num{width:26px;height:26px;border-radius:7px;background:var(--ink);color:var(--paper);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:transform .2s}
+.item-hdr:hover .item-num{transform:scale(1.1)}
+.item.high .item-num{background:var(--saffron)}
+.item.medium .item-num{background:var(--gold)}
+.item-name{flex:1;font-size:13px;font-weight:600;color:var(--ink);line-height:1.3}
+.tag-l{background:var(--jadedim);color:var(--jade)}
+.tag-c{background:var(--warm);color:var(--tx2)}
+/* Shop buttons */
+/* ── Shop buttons ── */
+.shop-grid{display:flex;flex-direction:column;gap:6px}
+.shop-btn{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:10px;border:1px solid var(--border);background:var(--paper);text-decoration:none;transition:all .18s;cursor:pointer}
+.shop-btn:hover{border-color:var(--saffron);transform:translateX(3px);box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.shop-btn{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:10px;border:1px solid var(--border);background:var(--paper);text-decoration:none;transition:all .2s;cursor:pointer}
+.shop-btn:hover{border-color:var(--saffron);transform:translateX(4px);box-shadow:0 2px 10px rgba(0,0,0,.07)}
+.shop-btn:active{transform:scale(.97)}
+.store-logo{width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#fff;flex-shrink:0;letter-spacing:-.2px;text-align:center;line-height:1.2}
+.store-logo{width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;color:#fff;flex-shrink:0;letter-spacing:-.2px;text-align:center;line-height:1.1}
+.store-info{flex:1;min-width:0}
+.store-name{font-size:11px;font-weight:700;color:var(--ink)}
+.store-q{font-size:10px;color:var(--tx3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.store-price{font-size:11px;font-weight:700;color:var(--jade);white-space:nowrap;margin-right:3px}
+.store-arr{font-size:16px;color:var(--saffron);font-weight:700;flex-shrink:0}
+/* Notes & share */
+/* ── Misc ── */
+.note{background:var(--cream);border-radius:9px;padding:11px 13px;font-size:11px;color:var(--tx3);line-height:1.5;margin-top:14px;display:flex;gap:7px}
+.share{display:flex;gap:8px;margin-top:16px}
+.share-btn{flex:1;padding:10px;border-radius:9px;border:1.5px solid var(--border);background:var(--paper);font-size:12px;font-weight:600;color:var(--tx2);cursor:pointer;font-family:"DM Sans",sans-serif;display:flex;align-items:center;justify-content:center;gap:5px;transition:.15s}
+.share-btn{flex:1;padding:10px;border-radius:9px;border:1.5px solid var(--border);background:var(--paper);font-size:12px;font-weight:600;color:var(--tx2);cursor:pointer;font-family:"DM Sans",sans-serif;display:flex;align-items:center;justify-content:center;gap:5px;transition:.18s}
+.share-btn:hover{border-color:var(--saffron);background:var(--safdim)}
+.share-btn:active{background:var(--cream)}
+.share-btn:active{background:var(--cream);transform:scale(.97)}
+/* Footer */
+/* ── Preview ── */
+.prev-wrap{position:relative}
+.prev-wrap img{width:100%;max-height:280px;object-fit:cover;border-radius:16px;display:block}
+.prev-bar{padding:10px 14px;display:flex;align-items:center;justify-content:space-between}
+.prev-ok{font-size:12px;color:var(--jade);font-weight:500}
+.prev-chg{font-size:12px;font-weight:600;color:var(--saffron);cursor:pointer;background:none;border:none;font-family:"DM Sans",sans-serif}
+.prev-chg:hover{text-decoration:underline}
+/* ── Footer ── */
+.footer{text-align:center;padding:20px;font-size:11px;color:var(--tx3);border-top:1px solid var(--border);margin-top:24px}
+</style>
+</head>
+      <span class="logo-tag">AI Room Makeover</span>
+    </div>
+  </div>
+  <div class="ai-badge"><div class="ai-dot"></div>AI Powered</div>
+  <div class="ai-badge"><div class="ai-dot"></div>Smart Engine</div>
+</header>
+<div class="hero">
+  <div class="hero-eye">India's smartest room planner</div>
+  <h1>Upload your room,<br>get a <em>complete makeover</em> plan</h1>
+  <p>AI reads your photo and gives you a prioritised shopping list with live links to Amazon, Flipkart, Meesho &amp; more — within your budget.</p>
+  <p>Get a prioritised shopping list with live links to Amazon, Flipkart, Meesho &amp; more — within your budget. No signup needed.</p>
+</div>
+<div class="main">
+  <!-- API Key Section -->
+  <div class="api-section" id="apiSection">
+    <div class="api-hdr">
+      <span>🔑</span>
+      <span class="api-hdr-txt">Claude API Key</span>
+      <span class="api-hdr-badge need" id="apiBadge">Required</span>
+    </div>
+    <div class="api-desc">
+      Get your free API key from <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener">console.anthropic.com</a>. Your key stays in your browser only.
+    </div>
+    <div class="api-row">
+      <input type="password" class="api-input" id="apiKeyInput" placeholder="sk-ant-api03-..." autocomplete="off">
+      <button class="api-save" id="apiSaveBtn" onclick="saveApiKey()">Save</button>
+    </div>
+    <div class="api-status" id="apiStatus"></div>
+  </div>
+  <!-- Upload Section -->
+  <div class="slbl">Your room photo</div>
+  <input type="file" id="fileIn" accept="image/*,image/heic,image/heif" style="display:none;position:absolute;left:-9999px">
+  <div class="chips" id="roomChips">
+    <div class="chip-sm on" data-v="bedroom">🛏️ Bedroom</div>
+    <div class="chip-sm" data-v="living room">🛋️ Living room</div>
+    <div class="chip-sm" data-v="study / WFH">📚 Study</div>
+    <div class="chip-sm" data-v="study">📚 Study</div>
+    <div class="chip-sm" data-v="kitchen">🍳 Kitchen</div>
+    <div class="chip-sm" data-v="bathroom">🚿 Bathroom</div>
+    <div class="chip-sm" data-v="balcony">🌿 Balcony</div>
+  </div>
+  <!-- Style -->
+  <div class="slbl">Desired style</div>
+  <div class="chips" id="styleChips">
+    <div class="chip on" data-v="modern minimal">Minimal</div>
+    <div class="chip" data-v="cozy warm">Cozy</div>
+    <div class="chip" data-v="Scandinavian">Scandi</div>
+    <div class="chip" data-v="scandinavian">Scandi</div>
+    <div class="chip" data-v="bohemian">Boho</div>
+    <div class="chip" data-v="Indian traditional">Indian</div>
+    <div class="chip" data-v="indian traditional">Indian</div>
+    <div class="chip" data-v="industrial">Industrial</div>
+    <div class="chip" data-v="maximalist">Maximalist</div>
+  </div>
+  <!-- CTA -->
+  <button class="cta" id="analyseBtn" onclick="analyse()">
+    <span>✦</span><span id="btnTxt">Analyse my room &amp; get shopping links</span>
+    <span>✦</span><span id="btnTxt">Get my makeover plan &amp; shopping links</span>
+  </button>
+  <!-- Error -->
+  <div class="err" id="errBox"></div>
+  <!-- Loader -->
+  <div class="loader" id="loader">
+    <div class="spin"></div>
+    <div class="load-t">Analysing your room...</div>
+    <div class="load-s">Takes about 15 seconds</div>
+    <div class="load-t">Building your makeover plan...</div>
+    <div class="load-s">Just a moment</div>
+    <div class="steps-list">
+      <div class="step-row act" id="s1">🔍 Reading your photo</div>
+      <div class="step-row" id="s2">💡 Spotting issues and opportunities</div>
+      <div class="step-row" id="s3">🛒 Matching items to your budget</div>
+      <div class="step-row act" id="s1">🔍 Analysing your preferences</div>
+      <div class="step-row" id="s2">💡 Picking best items for your room</div>
+      <div class="step-row" id="s3">🛒 Matching to your budget</div>
+      <div class="step-row" id="s4">🔗 Building live shopping links</div>
+    </div>
+  </div>
+  <!-- Results -->
+  <div class="results" id="results"></div>
+</div><!-- end .main -->
+<div class="footer">
+  Made with ❤️ in India · GharBadlo © 2024
+</div>
+<div class="footer">Made with ❤️ in India · GharBadlo © 2024</div>
+<script>
+/* =========== STATE =========== */
+/* =============== STATE =============== */
+var S = {
+  img: null,
+  imgType: "image/jpeg",
+  budget: 15000,
+  style: "modern minimal",
+  room: "bedroom",
+  notes: "",
+  apiKey: ""
+  img: null, imgUrl: null,
+  budget: 15000, style: "modern minimal", room: "bedroom", notes: ""
+};
+/* =========== STORES =========== */
+/* =============== STORES =============== */
+var STORES = [
+  { id: "amazon",      name: "Amazon India",  bg: "#FF9900", url: "https://www.amazon.in/s?k=" },
+  { id: "flipkart",    name: "Flipkart",      bg: "#2874F0", url: "https://www.flipkart.com/search?q=" },
+  { id: "meesho",      name: "Meesho",        bg: "#F43397", url: "https://meesho.com/search?q=" },
+  { id: "myntra",      name: "Myntra Home",   bg: "#FF3F6C", url: "https://www.myntra.com/home?rawQuery=" },
+  { id: "pepperfry",   name: "Pepperfry",     bg: "#F47B20", url: "https://www.pepperfry.com/search.html?q=" },
+  { id: "ikea",        name: "IKEA India",    bg: "#0051BA", url: "https://www.ikea.com/in/en/search/?q=" },
+  { id: "urbanladder", name: "Urban Ladder",  bg: "#F7941D", url: "https://www.urbanladder.com/catalogsearch/result/?q=" },
+  { id: "nykaa",       name: "Nykaa Fashion", bg: "#FC2779", url: "https://www.nykaafashion.com/search/?q=" }
+  { id:"amazon",      name:"Amazon India",  bg:"#FF9900", abbr:"Am", url:"https://www.amazon.in/s?k=" },
+  { id:"flipkart",    name:"Flipkart",      bg:"#2874F0", abbr:"Fk", url:"https://www.flipkart.com/search?q=" },
+  { id:"meesho",      name:"Meesho",        bg:"#F43397", abbr:"Me", url:"https://meesho.com/search?q=" },
+  { id:"myntra",      name:"Myntra Home",   bg:"#FF3F6C", abbr:"My", url:"https://www.myntra.com/home?rawQuery=" },
+  { id:"pepperfry",   name:"Pepperfry",     bg:"#F47B20", abbr:"Pf", url:"https://www.pepperfry.com/search.html?q=" },
+  { id:"ikea",        name:"IKEA India",    bg:"#0051BA", abbr:"Ik", url:"https://www.ikea.com/in/en/search/?q=" },
+  { id:"urbanladder", name:"Urban Ladder",  bg:"#F7941D", abbr:"UL", url:"https://www.urbanladder.com/catalogsearch/result/?q=" }
+];
+/* =========== HELPERS =========== */
+function fmt(n) {
+  if (n >= 100000) return "₹" + (n / 100000).toFixed(1).replace(".0", "") + "L";
+  if (n >= 1000) return "₹" + (n / 1000).toFixed(n >= 10000 ? 0 : 1).replace(".0", "") + "K";
+  return "₹" + n.toLocaleString("en-IN");
+}
+function fmtPlain(n) {
+  if (n >= 100000) return "Rs " + (n / 100000).toFixed(1).replace(".0", "") + "L";
+  if (n >= 1000) return "Rs " + (n / 1000).toFixed(0) + "K";
+  return "Rs " + n;
+}
+function esc(s) {
+  var d = document.createElement("div");
+  d.textContent = s;
+  return d.innerHTML;
+}
+/* =============== PRODUCT DATABASE =============== */
+var PRODUCTS = {
+  /* ── LIGHTING ── */
+  lighting: [
+    { name:"Warm White LED String Lights 10m", price:299, cat:"lighting", impact:"high",
+      styles:["cozy warm","bohemian","maximalist","indian traditional"],
+      rooms:["bedroom","living room","balcony"],
+      why:"Instantly adds warm ambience and makes any room feel inviting — biggest visual impact per rupee",
+      tip:"Buy copper wire version (not plastic) — lasts 3x longer and looks premium",
+      range:"₹199-499",
+      q:{amazon:"warm white LED string lights copper wire 10m bedroom",flipkart:"LED fairy lights warm white copper 10m decoration",meesho:"fairy lights warm white copper wire cheap"}},
+    { name:"Minimalist Black Desk Lamp LED", price:899, cat:"lighting", impact:"high",
+      styles:["modern minimal","scandinavian","industrial"],
+      rooms:["bedroom","study","living room"],
+      why:"A single statement lamp replaces harsh overhead light and creates focused, moody lighting",
+      tip:"Pick one with adjustable colour temperature (warm + cool) for day and night use",
+      range:"₹699-1299",
+      q:{amazon:"minimalist black LED desk lamp adjustable",flipkart:"modern desk lamp black LED adjustable brightness",meesho:"desk lamp LED black minimal study table"}},
+    { name:"Rattan Pendant Lamp Shade", price:1299, cat:"lighting", impact:"high",
+      styles:["bohemian","scandinavian","cozy warm"],
+      rooms:["bedroom","living room"],
+      why:"Replaces the basic ceiling light with an eye-catching centrepiece that transforms the entire room",
+      tip:"Measure your existing bulb holder first — most rattan shades fit standard E27 holders",
+      range:"₹899-1899",
+      q:{amazon:"rattan pendant lamp shade bohemian ceiling",flipkart:"rattan wicker pendant light shade bedroom",meesho:"rattan lamp shade hanging ceiling boho"}},
+    { name:"Industrial Edison Bulb Table Lamp", price:799, cat:"lighting", impact:"high",
+      styles:["industrial","maximalist","cozy warm"],
+      rooms:["bedroom","study","living room"],
+      why:"The exposed filament bulb adds instant character and industrial charm to any corner",
+      tip:"Get the LED filament version — same vintage look but uses 90% less electricity",
+      range:"₹599-1199",
+      q:{amazon:"industrial Edison bulb table lamp vintage",flipkart:"Edison bulb lamp table industrial vintage",meesho:"Edison bulb table lamp cheap vintage"}},
+    { name:"LED Strip Light 5m RGB with Remote", price:449, cat:"lighting", impact:"medium",
+      styles:["modern minimal","industrial","maximalist"],
+      rooms:["bedroom","study","living room"],
+      why:"Hidden behind a shelf or under the bed frame, these create a dramatic accent glow",
+      tip:"Stick behind TV or under bed frame for best effect — avoid putting on ceiling, it looks cheap",
+      range:"₹299-699",
+      q:{amazon:"LED strip light 5m RGB remote control bedroom",flipkart:"RGB LED strip light 5 meter remote waterproof",meesho:"LED strip light RGB 5m cheap remote control"}},
+    { name:"Brass Moroccan Lantern Tea Light Holder", price:599, cat:"lighting", impact:"medium",
+      styles:["indian traditional","bohemian","maximalist"],
+      rooms:["bedroom","living room","balcony"],
+      why:"Creates beautiful shadow patterns on walls — perfect for evening ambience",
+      tip:"Buy a set of 3 different sizes for a layered look on a shelf or windowsill",
+      range:"₹399-899",
+      q:{amazon:"Moroccan lantern brass tea light holder set",flipkart:"brass Moroccan lantern candle holder decorative",meesho:"Moroccan lantern tea light holder brass cheap"}},
+    { name:"Smart LED Bulb 9W WiFi (Color Changing)", price:699, cat:"lighting", impact:"medium",
+      styles:["modern minimal","maximalist"],
+      rooms:["bedroom","living room","study"],
+      why:"Change your room's entire mood from your phone — warm for evening, bright for work",
+      tip:"Wipro/Philips smart bulbs work with Alexa and Google Home if you have a smart speaker",
+      range:"₹499-999",
+      q:{amazon:"smart LED bulb WiFi color changing 9W",flipkart:"smart bulb WiFi LED color 9 watt",meesho:"smart LED bulb color changing WiFi cheap"}},
+  ],
+/* =========== API KEY =========== */
+(function loadApiKey() {
+  try {
+    var saved = localStorage.getItem("gharbadlo_api_key");
+    if (saved) {
+      S.apiKey = saved;
+      document.getElementById("apiKeyInput").value = saved;
+      markApiOk();
+  /* ── TEXTILES ── */
+  textiles: [
+    { name:"Velvet Cushion Covers Set of 5 (16x16)", price:499, cat:"textiles", impact:"high",
+      styles:["cozy warm","maximalist","indian traditional","bohemian"],
+      rooms:["bedroom","living room"],
+      why:"Swapping cushion covers is the fastest, cheapest way to change a room's entire colour palette",
+      tip:"Pick 2 solid colours + 1 pattern for a curated look. Mustard + teal is always a winner",
+      range:"₹349-699",
+      q:{amazon:"velvet cushion covers 16x16 set of 5 decorative",flipkart:"velvet cushion cover set 5 pieces 16 inch",meesho:"velvet cushion covers set cheap decorative"}},
+    { name:"Cotton Throw Blanket Knitted", price:799, cat:"textiles", impact:"medium",
+      styles:["scandinavian","cozy warm","modern minimal"],
+      rooms:["bedroom","living room"],
+      why:"Draped on a chair or bed, it adds texture and warmth — essential for a cozy look",
+      tip:"Go for chunky knit or waffle texture in neutral tones — beige, ivory, or grey",
+      range:"₹599-1299",
+      q:{amazon:"cotton throw blanket knitted sofa bedroom",flipkart:"knitted throw blanket cotton cozy sofa",meesho:"throw blanket cotton knitted cheap"}},
+    { name:"Printed Cotton Bedsheet with Pillowcases", price:699, cat:"textiles", impact:"high",
+      styles:["indian traditional","bohemian","maximalist"],
+      rooms:["bedroom"],
+      why:"The bed takes up 60% of bedroom visual space — a new bedsheet transforms the entire room",
+      tip:"Jaipuri block print gives an authentic Indian look. 300 TC cotton is the sweet spot for quality and price",
+      range:"₹499-999",
+      q:{amazon:"Jaipuri cotton bedsheet double bed with pillow covers",flipkart:"printed cotton bedsheet double bed pillowcase set",meesho:"cotton bedsheet double bed printed cheap"}},
+    { name:"White Linen Curtains Sheer (7ft, Set of 2)", price:899, cat:"textiles", impact:"high",
+      styles:["modern minimal","scandinavian","cozy warm"],
+      rooms:["bedroom","living room","study"],
+      why:"Sheer white curtains let in soft filtered light and make the room feel bigger and airier",
+      tip:"Hang the rod 6 inches above the window frame and let curtains touch the floor for a luxe look",
+      range:"₹699-1299",
+      q:{amazon:"white sheer curtains 7 feet linen set of 2",flipkart:"white linen curtains sheer 7ft living room",meesho:"white sheer curtains 7 feet cheap set"}},
+    { name:"Macrame Wall Hanging Large", price:599, cat:"textiles", impact:"medium",
+      styles:["bohemian","scandinavian","cozy warm"],
+      rooms:["bedroom","living room","balcony"],
+      why:"Fills an empty wall with texture and artisan character without needing to drill multiple hooks",
+      tip:"Hang it above the bed headboard or behind the sofa — it becomes the focal point",
+      range:"₹399-999",
+      q:{amazon:"macrame wall hanging large cotton bohemian",flipkart:"macrame wall hanging boho large bedroom",meesho:"macrame wall hanging large cheap boho"}},
+    { name:"Jute Round Rug 4ft", price:1299, cat:"textiles", impact:"high",
+      styles:["bohemian","scandinavian","cozy warm","modern minimal"],
+      rooms:["bedroom","living room","study"],
+      why:"A rug anchors the room, defines zones, and adds warmth underfoot — massive visual impact",
+      tip:"Place it partially under the bed or sofa so it looks intentional, not like a floating island",
+      range:"₹999-1899",
+      q:{amazon:"jute round rug 4 feet braided natural",flipkart:"jute rug round 4ft braided floor carpet",meesho:"jute rug round 4 feet cheap natural"}},
+    { name:"Blackout Curtains 7ft (Set of 2)", price:999, cat:"textiles", impact:"medium",
+      styles:["modern minimal","industrial","cozy warm"],
+      rooms:["bedroom","study"],
+      why:"Blocks light for better sleep and gives the room a clean, finished look",
+      tip:"Dark curtains make the room feel cozy; choose charcoal grey instead of pure black for elegance",
+      range:"₹799-1499",
+      q:{amazon:"blackout curtains 7 feet bedroom set of 2",flipkart:"blackout curtains 7ft dark grey bedroom",meesho:"blackout curtains 7 feet cheap bedroom"}},
+    { name:"Woven Cotton Table Runner", price:349, cat:"textiles", impact:"low",
+      styles:["indian traditional","bohemian","cozy warm"],
+      rooms:["kitchen","living room"],
+      why:"Transforms a plain dining table into a styled centrepiece with zero effort",
+      tip:"Layer with a small plant or candle holder on top for a magazine-worthy table setup",
+      range:"₹249-499",
+      q:{amazon:"woven cotton table runner ethnic Indian",flipkart:"cotton table runner woven ethnic design",meesho:"table runner cotton woven cheap ethnic"}},
+  ],
+  /* ── PLANTS ── */
+  plants: [
+    { name:"Money Plant in Ceramic Pot", price:399, cat:"plants", impact:"medium",
+      styles:["modern minimal","scandinavian","cozy warm","bohemian"],
+      rooms:["bedroom","living room","study","balcony","kitchen","bathroom"],
+      why:"Adds life and freshness to any corner — money plants are nearly impossible to kill",
+      tip:"Place near a window but not in direct sun. Water once a week. The ceramic pot matters more than the plant",
+      range:"₹299-599",
+      q:{amazon:"money plant indoor ceramic pot decorative",flipkart:"money plant ceramic pot indoor plant",meesho:"money plant ceramic pot indoor cheap"}},
+    { name:"Snake Plant (Sansevieria) Medium", price:499, cat:"plants", impact:"high",
+      styles:["modern minimal","scandinavian","industrial"],
+      rooms:["bedroom","living room","study","bathroom"],
+      why:"Architectural shape adds a designer touch — also purifies air and thrives on neglect",
+      tip:"This is THE plant for beginners. Water only when soil is completely dry (every 2-3 weeks)",
+      range:"₹349-699",
+      q:{amazon:"snake plant Sansevieria indoor medium pot",flipkart:"snake plant indoor pot Sansevieria medium",meesho:"snake plant indoor medium cheap pot"}},
+    { name:"Set of 3 Small Succulents in Pots", price:499, cat:"plants", impact:"medium",
+      styles:["modern minimal","scandinavian","cozy warm"],
+      rooms:["study","bedroom","kitchen","living room"],
+      why:"A cluster of three tiny plants creates a curated 'plant shelf' look on your desk or windowsill",
+      tip:"Group odd numbers (3 or 5) together on a small tray for a styled look",
+      range:"₹349-699",
+      q:{amazon:"succulent plants set of 3 small pots indoor",flipkart:"succulent plants indoor small pot set of 3",meesho:"succulent plants set 3 pots small cheap"}},
+    { name:"Bamboo Palm Indoor Plant", price:599, cat:"plants", impact:"high",
+      styles:["bohemian","cozy warm","indian traditional"],
+      rooms:["living room","balcony","bedroom"],
+      why:"A taller plant creates a lush, tropical corner and fills empty floor space beautifully",
+      tip:"Keep in indirect light. Mist the leaves once a week to keep them glossy and healthy",
+      range:"₹449-799",
+      q:{amazon:"bamboo palm indoor plant pot medium",flipkart:"bamboo palm plant indoor decorative pot",meesho:"bamboo palm indoor plant pot cheap"}},
+    { name:"Hanging Planter Macrame with Pot", price:399, cat:"plants", impact:"medium",
+      styles:["bohemian","scandinavian","cozy warm"],
+      rooms:["balcony","bedroom","living room"],
+      why:"Uses vertical space to add greenery without taking up any floor or shelf space",
+      tip:"Hang near a window. Trailing plants like pothos or string-of-hearts look best in macrame hangers",
+      range:"₹299-599",
+      q:{amazon:"macrame hanging planter with pot indoor",flipkart:"hanging planter macrame pot indoor plant",meesho:"macrame hanging planter cheap pot"}},
+  ],
+  /* ── WALL DECOR ── */
+  wall_decor: [
+    { name:"Gallery Wall Frames Set of 6 Black", price:799, cat:"wall decor", impact:"high",
+      styles:["modern minimal","scandinavian","industrial"],
+      rooms:["bedroom","living room","study"],
+      why:"A gallery wall instantly makes a room feel finished and personal — the #1 wall treatment",
+      tip:"Lay frames on the floor first to plan the arrangement. Keep 2-inch gaps between frames",
+      range:"₹599-1199",
+      q:{amazon:"gallery wall frames set of 6 black photo",flipkart:"photo frame set 6 black wall gallery",meesho:"wall photo frame set 6 black cheap gallery"}},
+    { name:"Wooden Floating Shelves Set of 3", price:899, cat:"wall decor", impact:"high",
+      styles:["modern minimal","scandinavian","industrial","cozy warm"],
+      rooms:["bedroom","living room","study","kitchen"],
+      why:"Floating shelves add storage AND display space — put plants, books, candles on them",
+      tip:"Stagger at different heights for a dynamic look. Use command strips if you can't drill walls",
+      range:"₹699-1299",
+      q:{amazon:"wooden floating shelves set of 3 wall mounted",flipkart:"floating wall shelves wooden set 3 pieces",meesho:"floating shelves wooden set 3 cheap wall"}},
+    { name:"Boho Woven Wall Basket Set", price:699, cat:"wall decor", impact:"medium",
+      styles:["bohemian","indian traditional","cozy warm"],
+      rooms:["bedroom","living room"],
+      why:"Woven baskets on the wall add incredible texture and an artisan, collected-over-time feel",
+      tip:"Mix 3-5 baskets in different sizes. You can find great options at local markets too",
+      range:"₹499-999",
+      q:{amazon:"woven wall basket set boho decor hanging",flipkart:"boho wall basket woven decorative set",meesho:"woven basket wall decor boho cheap set"}},
+    { name:"Abstract Canvas Art Print (Large)", price:999, cat:"wall decor", impact:"high",
+      styles:["modern minimal","maximalist","industrial"],
+      rooms:["bedroom","living room","study"],
+      why:"One large art piece makes a stronger statement than many small ones — creates a focal point",
+      tip:"Size matters — the art should be at least 2/3 the width of the furniture below it",
+      range:"₹699-1499",
+      q:{amazon:"abstract canvas art print large wall living room",flipkart:"abstract wall art canvas print large modern",meesho:"canvas art print large abstract wall cheap"}},
+    { name:"Metal Wall Clock Minimal 12 inch", price:599, cat:"wall decor", impact:"medium",
+      styles:["modern minimal","industrial","scandinavian"],
+      rooms:["bedroom","living room","study","kitchen"],
+      why:"A well-designed clock is functional art — it fills wall space and adds a focal point",
+      tip:"Black or brass finish works with most styles. Avoid overly ornate designs for minimal rooms",
+      range:"₹449-799",
+      q:{amazon:"metal wall clock minimal 12 inch modern black",flipkart:"wall clock metal modern minimal 12 inch",meesho:"wall clock metal modern minimal cheap"}},
+    { name:"Indian Brass Dhokra Wall Hanging", price:899, cat:"wall decor", impact:"high",
+      styles:["indian traditional","bohemian","maximalist"],
+      rooms:["living room","bedroom"],
+      why:"Authentic Indian craft piece adds cultural richness and becomes a conversation starter",
+      tip:"Pair with warm lighting behind it for dramatic shadow effects in the evening",
+      range:"₹699-1299",
+      q:{amazon:"Dhokra brass wall hanging Indian tribal art",flipkart:"brass Dhokra wall art hanging Indian craft",meesho:"Dhokra wall hanging brass Indian cheap"}},
+    { name:"Mirror Round Gold Frame 18 inch", price:1199, cat:"wall decor", impact:"high",
+      styles:["modern minimal","bohemian","scandinavian","maximalist"],
+      rooms:["bedroom","living room","bathroom"],
+      why:"A mirror doubles the sense of space and light — the oldest designer trick in the book",
+      tip:"Place opposite a window to bounce natural light deep into the room",
+      range:"₹899-1699",
+      q:{amazon:"round mirror wall gold frame 18 inch decorative",flipkart:"round wall mirror gold frame 18 inch bedroom",meesho:"round mirror gold frame 18 inch cheap wall"}},
+  ],
+  /* ── ORGANISATION ── */
+  organisation: [
+    { name:"Woven Storage Baskets Set of 3", price:699, cat:"organisation", impact:"medium",
+      styles:["scandinavian","cozy warm","bohemian","modern minimal"],
+      rooms:["bedroom","living room","study","bathroom","kitchen"],
+      why:"Hide clutter in beautiful baskets — the room looks neat AND the baskets are decorative",
+      tip:"Label them or assign categories: remotes, chargers, blankets. Declutter becomes automatic",
+      range:"₹499-999",
+      q:{amazon:"woven storage baskets set of 3 organiser",flipkart:"woven storage basket set 3 organiser home",meesho:"storage baskets woven set 3 cheap organiser"}},
+    { name:"Bamboo Desk Organiser with Drawers", price:599, cat:"organisation", impact:"medium",
+      styles:["modern minimal","scandinavian","cozy warm"],
+      rooms:["study","bedroom"],
+      why:"Transforms a messy desk into a clean, productive workspace — everything has a home",
+      tip:"Put it on your dominant hand side. One drawer for daily items, one for stationery",
+      range:"₹449-799",
+      q:{amazon:"bamboo desk organiser drawers pen holder",flipkart:"desk organiser bamboo drawers study table",meesho:"desk organiser bamboo drawers cheap"}},
+    { name:"Over-Door Hook Rack (6 Hooks)", price:399, cat:"organisation", impact:"low",
+      styles:["modern minimal","industrial","scandinavian"],
+      rooms:["bedroom","bathroom"],
+      why:"No drilling needed — instantly adds hanging space for bags, towels, or jackets behind the door",
+      tip:"Get the metal matte black finish for a premium look. Avoid plastic hooks",
+      range:"₹299-549",
+      q:{amazon:"over door hook rack 6 hooks metal black",flipkart:"door hook rack 6 hooks metal hanging",meesho:"over door hooks metal rack cheap 6"}},
+    { name:"Clear Acrylic Shelf Organiser", price:349, cat:"organisation", impact:"low",
+      styles:["modern minimal","scandinavian"],
+      rooms:["kitchen","bathroom","study"],
+      why:"Makes shelves look tidy and structured while keeping items visible and accessible",
+      tip:"Perfect for kitchen spice shelf or bathroom toiletries — transparent looks clean and modern",
+      range:"₹249-499",
+      q:{amazon:"acrylic shelf organiser clear kitchen bathroom",flipkart:"clear acrylic organiser shelf kitchen bathroom",meesho:"acrylic organiser clear shelf cheap"}},
+    { name:"Fabric Wardrobe Organiser Set", price:499, cat:"organisation", impact:"medium",
+      styles:["modern minimal","cozy warm","scandinavian"],
+      rooms:["bedroom"],
+      why:"Organises folded clothes and accessories — an organised wardrobe reduces daily decision fatigue",
+      tip:"Use the dividers for seasonal rotation. Store off-season clothes in vacuum bags",
+      range:"₹349-699",
+      q:{amazon:"wardrobe organiser fabric drawer divider set",flipkart:"wardrobe organiser set fabric storage drawer",meesho:"wardrobe organiser fabric set cheap"}},
+  ],
+  /* ── DECOR ACCENTS ── */
+  decor: [
+    { name:"Scented Candle Set of 3 (Soy Wax)", price:499, cat:"decor", impact:"medium",
+      styles:["cozy warm","scandinavian","modern minimal","bohemian"],
+      rooms:["bedroom","living room","bathroom"],
+      why:"Candles add warmth, fragrance, and a sense of luxury — engages multiple senses",
+      tip:"Lavender for bedroom, vanilla for living room, eucalyptus for bathroom. Group in odd numbers",
+      range:"₹349-699",
+      q:{amazon:"scented candle set soy wax lavender vanilla",flipkart:"scented candles soy wax set of 3 gift",meesho:"scented candle set soy wax cheap gift"}},
+    { name:"Ceramic Vase Set Minimalist (Set of 2)", price:599, cat:"decor", impact:"medium",
+      styles:["modern minimal","scandinavian","cozy warm"],
+      rooms:["bedroom","living room","study"],
+      why:"Empty or with dried flowers, ceramic vases add sculptural interest to any shelf or table",
+      tip:"Pair matte white with matte black for a chic contrast. Add pampas grass for a trendy look",
+      range:"₹449-899",
+      q:{amazon:"ceramic vase set minimalist white decor",flipkart:"ceramic vase set 2 minimal white decorative",meesho:"ceramic vase set minimalist white cheap"}},
+    { name:"Brass Diya Set Traditional (Set of 4)", price:399, cat:"decor", impact:"medium",
+      styles:["indian traditional","bohemian","maximalist"],
+      rooms:["living room","bedroom","balcony"],
+      why:"Traditional brass diyas add warmth and cultural beauty — perfect for a pooja corner or mantel",
+      tip:"Keep them polished with lemon and salt. Display on a brass thali for an authentic look",
+      range:"₹299-599",
+      q:{amazon:"brass diya set traditional pooja decoration",flipkart:"brass diya set of 4 traditional decorative",meesho:"brass diya set 4 pooja traditional cheap"}},
+    { name:"Decorative Book Stack (Coffee Table Books)", price:899, cat:"decor", impact:"low",
+      styles:["modern minimal","maximalist","scandinavian"],
+      rooms:["living room","study","bedroom"],
+      why:"Stacked books with a plant or candle on top create an instant styled vignette",
+      tip:"Pick books by colour coordination — cover colour matters more than content for styling",
+      range:"₹599-1299",
+      q:{amazon:"coffee table books decorative India design",flipkart:"coffee table book decorative photography India",meesho:"decorative books coffee table cheap set"}},
+    { name:"Tealight Holders Set Mosaic Glass", price:449, cat:"decor", impact:"medium",
+      styles:["indian traditional","bohemian","maximalist","cozy warm"],
+      rooms:["bedroom","living room","balcony","bathroom"],
+      why:"Mosaic glass catches and scatters light beautifully — creates a festive, warm atmosphere",
+      tip:"Group 3-5 on a mirror tray for doubled sparkle effect. Use LED tealights if you have pets/kids",
+      range:"₹299-649",
+      q:{amazon:"mosaic glass tealight holders set decorative",flipkart:"tealight holder set mosaic glass candle",meesho:"mosaic tealight holder set cheap glass"}},
+    { name:"Terrazzo Tray Round Decorative", price:699, cat:"decor", impact:"low",
+      styles:["modern minimal","scandinavian"],
+      rooms:["bedroom","bathroom","living room"],
+      why:"Corrals perfumes, candles, or jewellery into a styled grouping — turns clutter into a display",
+      tip:"Use on bedside table, vanity, or coffee table to create intentional groupings",
+      range:"₹499-999",
+      q:{amazon:"terrazzo tray round decorative vanity organiser",flipkart:"round decorative tray terrazzo table organiser",meesho:"decorative tray round terrazzo cheap"}},
+  ],
+  /* ── FURNITURE (for higher budgets) ── */
+  furniture: [
+    { name:"Wooden Bedside Table with Drawer", price:3499, cat:"furniture", impact:"high",
+      styles:["modern minimal","scandinavian","cozy warm"],
+      rooms:["bedroom"],
+      why:"A proper bedside table replaces makeshift surfaces and adds storage plus style",
+      tip:"Look for sheesham or mango wood for durability. Height should match your mattress top",
+      range:"₹2999-4999",
+      q:{amazon:"wooden bedside table drawer sheesham",flipkart:"bedside table wooden drawer modern bedroom",pepperfry:"bedside table wooden modern drawer",urbanladder:"bedside table solid wood drawer"}},
+    { name:"Mid-Century Modern Floor Lamp", price:2999, cat:"furniture", impact:"high",
+      styles:["modern minimal","scandinavian","industrial"],
+      rooms:["living room","bedroom","study"],
+      why:"A floor lamp in the corner creates layered lighting and eliminates the need for harsh ceiling lights",
+      tip:"Tripod style for scandi, arc lamp for modern, cage lamp for industrial. Warm white bulb always",
+      range:"₹2499-4499",
+      q:{amazon:"floor lamp modern tripod living room",flipkart:"floor lamp standing modern minimal bedroom",pepperfry:"floor lamp modern mid century tripod",urbanladder:"floor lamp tripod modern living room"}},
+    { name:"Wooden Wall Mounted Shelf Unit", price:2499, cat:"furniture", impact:"high",
+      styles:["modern minimal","industrial","scandinavian"],
+      rooms:["living room","study","bedroom"],
+      why:"Vertical shelving maximises wall space for books, plants, and decor — keeps floors clear",
+      tip:"Style with the 60-30-10 rule: 60% books, 30% decor objects, 10% empty space for breathing room",
+      range:"₹1999-3499",
+      q:{amazon:"wall mounted shelf unit wooden modern",flipkart:"wall shelf unit wooden mounted modern",pepperfry:"wall shelf unit modern wooden mounted",urbanladder:"wall mounted shelf wooden bookcase"}},
+    { name:"Ottoman Storage Pouf", price:1999, cat:"furniture", impact:"medium",
+      styles:["bohemian","cozy warm","modern minimal","scandinavian"],
+      rooms:["bedroom","living room"],
+      why:"Extra seating, a footrest, AND hidden storage — the Swiss Army knife of furniture",
+      tip:"Get one in a rich texture like velvet or woven cotton. It doubles as a coffee table with a tray on top",
+      range:"₹1499-2999",
+      q:{amazon:"ottoman storage pouf velvet round",flipkart:"storage ottoman pouf round velvet bedroom",pepperfry:"ottoman pouf storage velvet round",meesho:"ottoman pouf storage round cheap"}},
+    { name:"Study Desk Wooden Minimal 4ft", price:4999, cat:"furniture", impact:"high",
+      styles:["modern minimal","scandinavian","industrial"],
+      rooms:["study","bedroom"],
+      why:"A dedicated workspace separates work from rest — crucial for WFH productivity and room function",
+      tip:"Sheesham or engineered wood are best value. Keep the desk clean with a cable management tray",
+      range:"₹3999-6999",
+      q:{amazon:"study desk wooden minimal 4 feet modern",flipkart:"study table wooden modern minimal 4ft",pepperfry:"study desk modern wooden 4 feet",urbanladder:"study table minimal wooden 4 feet"}},
+    { name:"Cane / Rattan Accent Chair", price:7999, cat:"furniture", impact:"high",
+      styles:["bohemian","scandinavian","cozy warm"],
+      rooms:["living room","bedroom","balcony"],
+      why:"A single statement chair creates a reading nook and adds major visual interest to the room",
+      tip:"Add a throw blanket and cushion to make it irresistibly inviting. Place near a window and lamp",
+      range:"₹5999-12999",
+      q:{amazon:"rattan accent chair cane modern indoor",flipkart:"cane chair accent living room modern",pepperfry:"rattan cane accent chair modern",urbanladder:"rattan accent chair living room"}},
+    { name:"Bookshelf Ladder Style Open", price:3999, cat:"furniture", impact:"high",
+      styles:["modern minimal","industrial","scandinavian"],
+      rooms:["study","living room","bedroom"],
+      why:"A leaning ladder shelf looks modern and uses minimal wall space while creating a styled display",
+      tip:"Lean it against the wall at a slight angle. Alternate books standing up and lying flat for variety",
+      range:"₹2999-5999",
+      q:{amazon:"ladder bookshelf open modern leaning wooden",flipkart:"bookshelf ladder open modern wooden 5 tier",pepperfry:"ladder bookshelf modern open wooden",urbanladder:"ladder shelf bookcase open modern"}},
+  ],
+  /* ── KITCHEN SPECIFIC ── */
+  kitchen: [
+    { name:"Ceramic Spice Jar Set with Wooden Rack", price:899, cat:"kitchen", impact:"high",
+      styles:["modern minimal","scandinavian","cozy warm","indian traditional"],
+      rooms:["kitchen"],
+      why:"Matching jars replace the random plastic bag clutter and make the kitchen look professionally organised",
+      tip:"Label each jar. Transfer masalas from packets into jars — the visual difference is dramatic",
+      range:"₹699-1299",
+      q:{amazon:"ceramic spice jar set wooden rack kitchen",flipkart:"spice jar set ceramic wooden rack organiser",meesho:"spice jar set ceramic wooden rack cheap"}},
+    { name:"Wooden Cutting Board Display (Large)", price:599, cat:"kitchen", impact:"medium",
+      styles:["scandinavian","cozy warm","modern minimal"],
+      rooms:["kitchen"],
+      why:"A wooden board leaning against the backsplash doubles as rustic decor and a functional tool",
+      tip:"Get an acacia or teak wood board — looks beautiful even when not in use",
+      range:"₹449-799",
+      q:{amazon:"wooden cutting board large acacia display",flipkart:"wooden cutting board large kitchen acacia",meesho:"wooden cutting board large cheap acacia"}},
+    { name:"Steel Canister Set for Kitchen (Set of 3)", price:699, cat:"kitchen", impact:"medium",
+      styles:["modern minimal","industrial","scandinavian"],
+      rooms:["kitchen"],
+      why:"Matching steel containers on the counter replace random dabbas and create visual unity",
+      tip:"Matte black or brushed steel looks the most premium. Store tea, coffee, sugar in them",
+      range:"₹499-999",
+      q:{amazon:"steel canister set kitchen airtight 3 piece",flipkart:"steel container set kitchen storage canister",meesho:"steel canister set kitchen 3 piece cheap"}},
+    { name:"Herb Planter Windowsill Set", price:599, cat:"kitchen", impact:"medium",
+      styles:["scandinavian","cozy warm","bohemian","modern minimal"],
+      rooms:["kitchen","balcony"],
+      why:"Fresh herbs on the windowsill look beautiful, smell amazing, and give you free cooking ingredients",
+      tip:"Start with tulsi, mint, and coriander — they grow fast in Indian climate and are used daily",
+      range:"₹399-799",
+      q:{amazon:"herb planter set indoor kitchen windowsill",flipkart:"kitchen herb planter set indoor windowsill",meesho:"herb planter set kitchen window cheap"}},
+  ],
+  /* ── BATHROOM SPECIFIC ── */
+  bathroom: [
+    { name:"Bamboo Bath Accessories Set", price:899, cat:"bathroom", impact:"high",
+      styles:["modern minimal","scandinavian","cozy warm"],
+      rooms:["bathroom"],
+      why:"Replaces mismatched plastic containers with a cohesive, spa-like look",
+      tip:"Set includes soap dispenser, toothbrush holder, and tray. Keep it simple and matching",
+      range:"₹699-1299",
+      q:{amazon:"bamboo bathroom accessories set soap dispenser",flipkart:"bamboo bath accessories set modern",meesho:"bamboo bathroom set accessories cheap"}},
+    { name:"Shower Curtain Printed (6ft)", price:499, cat:"bathroom", impact:"high",
+      styles:["modern minimal","bohemian","maximalist"],
+      rooms:["bathroom"],
+      why:"A stylish shower curtain is the largest visual element — it defines the entire bathroom's look",
+      tip:"Go for geometric patterns or botanical prints. Avoid plain white — it gets stained and looks boring",
+      range:"₹349-699",
+      q:{amazon:"shower curtain printed waterproof 6 feet",flipkart:"shower curtain printed 6ft waterproof",meesho:"shower curtain printed waterproof cheap"}},
+    { name:"Wall Mounted Bathroom Shelf Rack", price:799, cat:"bathroom", impact:"medium",
+      styles:["modern minimal","industrial","scandinavian"],
+      rooms:["bathroom"],
+      why:"Gets bottles and products off the floor/ledge, making the bathroom look instantly cleaner",
+      tip:"Stainless steel or coated aluminium resists moisture. Avoid wooden shelves in wet areas",
+      range:"₹599-1199",
+      q:{amazon:"wall mounted bathroom shelf stainless steel",flipkart:"bathroom wall shelf rack mounted metal",meesho:"bathroom wall shelf mounted cheap metal"}},
+  ],
+  /* ── BALCONY SPECIFIC ── */
+  balcony: [
+    { name:"Outdoor Floor Cushions Set of 2", price:799, cat:"balcony", impact:"high",
+      styles:["bohemian","indian traditional","cozy warm"],
+      rooms:["balcony"],
+      why:"Floor cushions transform a bare balcony into an inviting sitting area for chai and reading",
+      tip:"Get weather-resistant fabric or bring them inside during rain. Bold prints work great outdoors",
+      range:"₹599-1199",
+      q:{amazon:"outdoor floor cushions set of 2 balcony",flipkart:"floor cushion outdoor balcony set of 2",meesho:"floor cushions outdoor balcony cheap set"}},
+    { name:"Solar String Lights Outdoor 20ft", price:499, cat:"balcony", impact:"high",
+      styles:["bohemian","cozy warm","modern minimal"],
+      rooms:["balcony"],
+      why:"Solar fairy lights turn a forgotten balcony into a magical evening hangout spot — zero electricity cost",
+      tip:"Solar panel needs 6 hours of sun to charge. Wrap lights along the railing for best effect",
+      range:"₹349-699",
+      q:{amazon:"solar string lights outdoor balcony 20 feet",flipkart:"solar fairy lights outdoor balcony waterproof",meesho:"solar string lights outdoor balcony cheap"}},
+    { name:"Vertical Garden Planter Wall Mount", price:699, cat:"balcony", impact:"high",
+      styles:["modern minimal","bohemian","scandinavian"],
+      rooms:["balcony"],
+      why:"Maximises a small balcony by going vertical — creates a lush green wall in limited space",
+      tip:"Start with pothos and ferns — they cascade beautifully. Water the top pots, gravity does the rest",
+      range:"₹499-999",
+      q:{amazon:"vertical garden planter wall mount outdoor",flipkart:"vertical planter wall mounted garden balcony",meesho:"vertical garden planter wall cheap outdoor"}},
+    { name:"Small Foldable Bistro Table", price:1999, cat:"balcony", impact:"high",
+      styles:["modern minimal","scandinavian","cozy warm"],
+      rooms:["balcony"],
+      why:"A small table for your morning chai makes the balcony actually usable instead of a storage dump",
+      tip:"Foldable is key for small balconies. Metal in powder-coated white or black looks premium",
+      range:"₹1499-2999",
+      q:{amazon:"foldable bistro table small balcony outdoor",flipkart:"foldable small table balcony outdoor metal",meesho:"foldable table small balcony outdoor cheap"}},
+  ],
+};
+/* =============== ANALYSIS TEMPLATES =============== */
+var ANALYSIS = {
+  bedroom: {
+    problem: "Most Indian bedrooms suffer from harsh overhead lighting and cluttered surfaces — the two biggest mood killers.",
+    styles: {
+      "modern minimal": "Focus on clean lines, neutral tones, and intentional negative space. Remove visual clutter first, then add 2-3 statement pieces.",
+      "cozy warm": "Layer textures — knitted throws, velvet cushions, warm-toned lighting. The goal is a room that wraps around you like a hug.",
+      "scandinavian": "Light wood tones, white textiles, and a single green plant. Scandi is about 'less but better' — every item earns its place.",
+      "bohemian": "Mix patterns, textures, and cultures fearlessly. A boho bedroom should feel collected over time, not bought in one go.",
+      "indian traditional": "Rich textiles, brass accents, and warm colours bring Indian heritage into the bedroom. Block prints and handloom add authenticity.",
+      "industrial": "Exposed materials, dark metals, and Edison bulbs create an urban loft feel. Keep textiles minimal but warm.",
+      "maximalist": "More is more — layer colours, patterns, and objects with intention. The key is curation, not chaos."
+    }
+  } catch (e) {}
+})();
+  },
+  "living room": {
+    problem: "Living rooms often lack a focal point and cohesive colour scheme — furniture faces the TV but nothing ties the space together.",
+    styles: {
+      "modern minimal": "Create conversation zones with clean-lined furniture. One statement art piece, neutral palette, and thoughtful lighting.",
+      "cozy warm": "Layered lighting, soft textiles, and warm wood tones. The sofa should invite you in with cushions and throws.",
+      "scandinavian": "Light and airy with functional beauty. Every piece should be both useful and aesthetically pleasing.",
+      "bohemian": "Layer rugs, mix global patterns, and fill corners with plants. A boho living room tells a story of travels and collected treasures.",
+      "indian traditional": "Brass elements, rich jewel tones, and handcrafted textiles. Add a chowki or low seating for authentic Indian warmth.",
+      "industrial": "Clean lines, metal accents, and exposed textures. Balance hard materials with soft textiles for warmth.",
+      "maximalist": "Bold colours, mixed patterns, and curated collections. Every surface tells a story — gallery walls are your friend."
+    }
+  },
+  study: {
+    problem: "WFH setups usually have tangled cables, poor lighting, and no separation between work and personal space.",
+    styles: {
+      "modern minimal": "Clean desk, good task lighting, and hidden cable management. A clutter-free desk equals a clutter-free mind.",
+      "cozy warm": "Warm wood desk, a comfortable chair with a cushion, and warm-toned lighting make long work hours bearable.",
+      "scandinavian": "White desk, natural light priority, and a single plant. Function and beauty in perfect harmony.",
+      "bohemian": "A styled pinboard, patterned rug under the desk, and eclectic desk accessories make work feel creative.",
+      "indian traditional": "Carved wooden desk organiser, brass pen holder, and a small framed print add personality to the workspace.",
+      "industrial": "Metal shelving, exposed bulb desk lamp, and minimalist organisation. The raw aesthetic keeps energy focused.",
+      "maximalist": "Styled bookshelves, colourful desk accessories, and inspiration boards. Surround yourself with things that spark ideas."
+    }
+  },
+  kitchen: {
+    problem: "Indian kitchens are hardworking spaces that often have mismatched containers, limited counter space, and no visual cohesion.",
+    styles: {
+      "modern minimal": "Matching containers, clear counters, and hidden storage. Let the kitchen breathe with negative space.",
+      "cozy warm": "Wooden accents, warm lighting, and herb plants on the windowsill. Make it feel like a home, not just a workspace.",
+      "scandinavian": "White and light wood, open shelving, and functional minimalism. Every tool has a purpose and a place.",
+      "bohemian": "Colourful tiles (or stickers), potted herbs, and eclectic mugs on display. Kitchens can be creative spaces too.",
+      "indian traditional": "Brass utensils on display, ceramic spice jars, and traditional motif tiles add heritage to daily cooking.",
+      "industrial": "Metal shelving, stainless steel accents, and a chalkboard menu wall. The commercial kitchen look, scaled for home.",
+      "maximalist": "Bold backsplash (tile stickers work!), colourful containers, and every surface is a display opportunity."
+    }
+  },
+  bathroom: {
+    problem: "Bathrooms are usually the most neglected room — mismatched toiletries, no cohesive look, and wasted vertical space.",
+    styles: {
+      "modern minimal": "Matching dispensers, a single plant, and clean surfaces. Spa vibes on a budget.",
+      "cozy warm": "Bamboo accessories, candles, and soft towels. Turn daily routines into small luxuries.",
+      "scandinavian": "White and natural materials, minimal products on display, and a small potted plant.",
+      "bohemian": "Patterned shower curtain, woven baskets for storage, and colourful towels. Even bathrooms can be boho.",
+      "indian traditional": "Brass accessories, mosaic mirror frame, and aromatic elements like camphor or incense.",
+      "industrial": "Metal shelving, dark towels, and minimal packaging. Raw and functional aesthetics.",
+      "maximalist": "Bold wallpaper (waterproof), gallery wall above the toilet, and colourful accessories. Go wild in a small space."
+    }
+  },
+  balcony: {
+    problem: "Indian balconies are often used as storage or drying space — the biggest wasted real estate in any flat.",
+    styles: {
+      "modern minimal": "Clean planters, a small bistro set, and string lights. Transform it into an outdoor room.",
+      "cozy warm": "Floor cushions, warm lights, and layered plants. Your evening chai spot sorted.",
+      "scandinavian": "Light-coloured planters, natural wood, and clean lines. A breath of fresh air in every sense.",
+      "bohemian": "Trailing plants, colourful cushions, and lanterns. A boho balcony is a pocket-sized paradise.",
+      "indian traditional": "Terracotta pots, brass planters, and floor seating. An Indian courtyard feel in miniature.",
+      "industrial": "Metal planters, string lights, and concrete accents. Urban garden vibes.",
+      "maximalist": "Pack in the plants, layer the textiles, and hang the lights. Make every inch count."
+    }
+  }
+};
+function saveApiKey() {
+  var inp = document.getElementById("apiKeyInput");
+  var key = inp.value.trim();
+  if (!key) {
+    showApiStatus("Please enter your API key", false);
+    return;
+var FREE_TIPS = {
+  bedroom: [
+    "Rearrange your bed to face the door — it immediately changes the room's energy and feel",
+    "Fold and tuck your bedsheet tightly, fluff pillows — a made bed makes the room look 50% better",
+    "Remove everything from your bedside table except one lamp and one item. Instant minimal upgrade",
+    "Open the curtains wide every morning for 15 minutes — natural light kills musty bedroom energy"
+  ],
+  "living room": [
+    "Pull your sofa 6 inches away from the wall — it actually makes the room feel bigger and intentional",
+    "Stack books by colour on your coffee table or shelf. It costs nothing but looks incredibly styled",
+    "Remove one piece of furniture you never use — negative space is a free luxury",
+    "Group your remote controls, coasters into one small tray. Instant declutter without throwing anything out"
+  ],
+  study: [
+    "Route all cables through a single binder clip attached to your desk edge — instant cable management",
+    "Clear your desk completely, then only put back what you use daily. Everything else goes in a drawer",
+    "Turn your desk to face a window if possible — natural light reduces eye strain and boosts mood",
+    "Stack 2-3 books under your monitor to raise it to eye level. Instant ergonomic upgrade"
+  ],
+  kitchen: [
+    "Group items by frequency of use — daily items at eye level, weekly items higher up, rarely-used items on top",
+    "Remove fridge magnets and papers from the fridge door. A clean fridge front makes the kitchen look 30% tidier",
+    "Wipe down the counter and keep only 3 things on it: kettle, cutting board, one plant. Hide the rest",
+    "Transfer loose masala packets into any matching jars you already have. Visual consistency = premium feel"
+  ],
+  bathroom: [
+    "Remove every product from the shelf, clean it, then put back only what you use weekly. Toss the rest",
+    "Fold towels into thirds instead of halves — they look hotel-quality and fit better on the rack",
+    "Add a small potted plant (money plant works) on the window ledge — it thrives in bathroom humidity",
+    "Roll hand towels instead of folding them and place in a basket. Instant spa aesthetic"
+  ],
+  balcony: [
+    "Move all stored junk from the balcony inside or to a closet — reclaim this outdoor space immediately",
+    "Sweep and mop the balcony floor. A clean floor alone makes it feel like a usable room",
+    "Move one chair from inside to the balcony with a small side table. Claim it as your chai corner today",
+    "Relocate 2-3 indoor plants to the balcony railing — instant green transformation"
+  ]
+};
+var AVOID_TIPS = {
+  "modern minimal": "Avoid adding too many small decorative items — minimalism means each piece should earn its place",
+  "cozy warm": "Avoid cool-toned LED bulbs (blueish light) — they kill the cozy vibe instantly. Always use warm white",
+  "scandinavian": "Avoid dark heavy curtains or ornate furniture — scandi style relies on lightness and simplicity",
+  "bohemian": "Avoid matching everything perfectly — boho should feel collected, not coordinated from one store",
+  "indian traditional": "Avoid mixing too many regional styles — pick one thread (Rajasthani, South Indian, Bengali) and stay consistent",
+  "industrial": "Avoid going too dark — balance metal and concrete textures with at least one soft textile and one plant",
+  "maximalist": "Avoid random accumulation — maximalism is intentional MORE, not chaotic clutter. Curate thoughtfully"
+};
+/* =============== RECOMMENDATION ENGINE =============== */
+function getRecommendations(room, style, budget) {
+  var candidates = [];
+  var pools = [];
+  // Room-specific products
+  if (room === "kitchen") pools.push(PRODUCTS.kitchen);
+  else if (room === "bathroom") pools.push(PRODUCTS.bathroom);
+  else if (room === "balcony") pools.push(PRODUCTS.balcony);
+  // Universal categories
+  pools.push(PRODUCTS.lighting, PRODUCTS.textiles, PRODUCTS.plants,
+             PRODUCTS.wall_decor, PRODUCTS.organisation, PRODUCTS.decor);
+  if (budget >= 5000) pools.push(PRODUCTS.furniture);
+  pools.forEach(function(pool) {
+    pool.forEach(function(p) {
+      if (p.price > budget * 0.6) return; // Single item shouldn't exceed 60% of budget
+      var score = 0;
+      // Room match
+      if (p.rooms && p.rooms.indexOf(room) >= 0) score += 30;
+      else if (p.rooms) return; // skip if doesn't match room at all
+      // Style match
+      if (p.styles && p.styles.indexOf(style) >= 0) score += 25;
+      else if (p.styles) score -= 10;
+      // Impact bonus
+      if (p.impact === "high") score += 15;
+      else if (p.impact === "medium") score += 8;
+      else score += 3;
+      // Price-budget ratio (prefer items that use budget wisely)
+      var ratio = p.price / budget;
+      if (ratio >= 0.05 && ratio <= 0.3) score += 10;
+      else if (ratio < 0.05) score += 3; // too cheap might seem low quality
+      else if (ratio > 0.4) score -= 5; // too expensive eats budget
+      // Furniture penalty for low budgets
+      if (p.cat === "furniture" && budget < 10000) score -= 20;
+      // Category diversity bonus (handled later)
+      candidates.push({ product: p, score: score });
+    });
+  });
+  // Sort by score
+  candidates.sort(function(a, b) { return b.score - a.score; });
+  // Pick items with category diversity
+  var selected = [];
+  var usedCats = {};
+  var totalCost = 0;
+  var targetItems = budget <= 2000 ? 4 : budget <= 5000 ? 5 : budget <= 15000 ? 6 : 7;
+  // First pass: pick best from each unique category
+  candidates.forEach(function(c) {
+    if (selected.length >= targetItems) return;
+    var cat = c.product.cat;
+    if (usedCats[cat] && usedCats[cat] >= 2) return; // max 2 per category
+    if (totalCost + c.product.price > budget) return;
+    selected.push(c.product);
+    usedCats[cat] = (usedCats[cat] || 0) + 1;
+    totalCost += c.product.price;
+  });
+  // Fill remaining slots if needed
+  if (selected.length < targetItems) {
+    candidates.forEach(function(c) {
+      if (selected.length >= targetItems) return;
+      if (selected.indexOf(c.product) >= 0) return;
+      if (totalCost + c.product.price > budget) return;
+      selected.push(c.product);
+      totalCost += c.product.price;
+    });
+  }
+  if (!key.startsWith("sk-")) {
+    showApiStatus("Key should start with sk-", false);
+    return;
+  }
+  S.apiKey = key;
+  try { localStorage.setItem("gharbadlo_api_key", key); } catch (e) {}
+  markApiOk();
+  showApiStatus("✓ Key saved securely in your browser", true);
+  // Sort selected by impact then price
+  var impOrd = { high: 0, medium: 1, low: 2 };
+  selected.sort(function(a, b) { return (impOrd[a.impact] || 1) - (impOrd[b.impact] || 1); });
+  return { items: selected, totalCost: totalCost };
+}
+function markApiOk() {
+  document.getElementById("apiSection").classList.add("ok");
+  var badge = document.getElementById("apiBadge");
+  badge.textContent = "Saved ✓";
+  badge.className = "api-hdr-badge set";
+function buildPlan(room, style, budget) {
+  var rec = getRecommendations(room, style, budget);
+  var an = ANALYSIS[room] || ANALYSIS.bedroom;
+  var styleDesc = (an.styles && an.styles[style]) || "Transform your space with curated items that match your style and budget.";
+  var freeTips = FREE_TIPS[room] || FREE_TIPS.bedroom;
+  var free = freeTips[Math.floor(Math.random() * freeTips.length)];
+  var avoid = AVOID_TIPS[style] || "Avoid impulse purchases that don't match your chosen style";
+  var items = rec.items.map(function(p, i) {
+    var item = {
+      rank: i + 1,
+      name: p.name,
+      category: p.cat,
+      why: p.why,
+      estimated_price: p.price,
+      impact: p.impact,
+      price_range: p.range,
+      tip: p.tip,
+      search_queries: {}
+    };
+    if (p.q) {
+      Object.keys(p.q).forEach(function(k) { item.search_queries[k] = p.q[k]; });
+    }
+    return item;
+  });
+  return {
+    room_analysis: an.problem + " " + styleDesc,
+    overall_vibe: room.charAt(0).toUpperCase() + room.slice(1) + " needs a " + style + " refresh",
+    transformation_summary: "With ₹" + rec.totalCost.toLocaleString("en-IN") + ", your " + room + " transforms into a curated " + style + " space that feels intentional and inviting.",
+    total_cost: rec.totalCost,
+    free_diy: free,
+    avoid: avoid,
+    items: items
+  };
+}
+function showApiStatus(msg, ok) {
+  var el = document.getElementById("apiStatus");
+  el.textContent = msg;
+  el.className = "api-status " + (ok ? "ok" : "err");
+  setTimeout(function () { el.textContent = ""; }, 4000);
+/* =============== HELPERS =============== */
+function fmt(n) {
+  if (n >= 100000) return "₹" + (n / 100000).toFixed(1).replace(".0", "") + "L";
+  if (n >= 1000) return "₹" + (n / 1000).toFixed(n >= 10000 ? 0 : 1).replace(".0", "") + "K";
+  return "₹" + n.toLocaleString("en-IN");
+}
+function esc(s) {
+  var d = document.createElement("div"); d.textContent = s; return d.innerHTML;
+}
+/* =========== FILE UPLOAD =========== */
+/* =============== FILE UPLOAD =============== */
+var fileIn = document.getElementById("fileIn");
+fileIn.addEventListener("change", function (e) {
+fileIn.addEventListener("change", function(e) {
+  var f = e.target.files && e.target.files[0];
+  if (f) readFile(f);
+  fileIn.value = "";
+});
+// Drag and drop
+var upZone = document.getElementById("upZone");
+upZone.addEventListener("dragover", function (e) { e.preventDefault(); upZone.classList.add("drag"); });
+upZone.addEventListener("dragleave", function () { upZone.classList.remove("drag"); });
+upZone.addEventListener("drop", function (e) {
+upZone.addEventListener("dragover", function(e) { e.preventDefault(); upZone.classList.add("drag"); });
+upZone.addEventListener("dragleave", function() { upZone.classList.remove("drag"); });
+upZone.addEventListener("drop", function(e) {
+  e.preventDefault(); upZone.classList.remove("drag");
+  var f = e.dataTransfer.files && e.dataTransfer.files[0];
+  if (f && f.type.startsWith("image/")) readFile(f);
+});
+function readFile(file) {
+  var zone = document.getElementById("upZone");
+  zone.innerHTML = "<div style='padding:36px 20px;text-align:center'><div style='font-size:28px;margin-bottom:8px'>⏳</div><div style='font-size:13px;color:var(--tx2)'>Loading photo...</div></div>";
+  var reader = new FileReader();
+  reader.onload = function (ev) {
+  reader.onload = function(ev) {
+    var dataUrl = ev.target.result;
+    if (!dataUrl) return;
+    var img = new Image();
+    img.onload = function () {
+      try {
+        var cv = document.createElement("canvas");
+        var MAX = 1100, w = img.width, h = img.height;
+        if (w > MAX || h > MAX) {
+          if (w > h) { h = Math.round(h * (MAX / w)); w = MAX; }
+          else { w = Math.round(w * (MAX / h)); h = MAX; }
+        }
+        cv.width = w; cv.height = h;
+        cv.getContext("2d").drawImage(img, 0, 0, w, h);
+        var out = cv.toDataURL("image/jpeg", 0.82);
+        S.img = out.split(",")[1]; S.imgType = "image/jpeg";
+        doShowPreview(out);
+      } catch (err) {
+        S.img = dataUrl.split(",")[1]; S.imgType = file.type || "image/jpeg";
+        doShowPreview(dataUrl);
+      }
+    };
+    img.onerror = function () {
+      S.img = dataUrl.split(",")[1]; S.imgType = file.type || "image/jpeg";
+      doShowPreview(dataUrl);
+    };
+    img.src = dataUrl;
+    S.img = true; S.imgUrl = dataUrl;
+    doShowPreview(dataUrl);
+  };
+  reader.onerror = function () {
+    var zone = document.getElementById("upZone");
+  reader.onerror = function() {
+    zone.innerHTML = "<div style='padding:24px;text-align:center'><div style='font-size:13px;color:var(--rd)'>Could not read this file. Try a JPG or PNG.</div><label for='fileIn' style='margin-top:12px;display:inline-flex;background:var(--ink);color:var(--paper);padding:8px 18px;border-radius:20px;font-size:12px;cursor:pointer'>Try again</label></div>";
+  };
+  reader.readAsDataURL(file);
+}
+function doShowPreview(dataUrl) {
+  var zone = document.getElementById("upZone");
+  zone.classList.add("filled");
+  zone.style.cursor = "default";
+  zone.innerHTML =
+    "<img src='" + dataUrl + "' alt='Room preview' style='width:100%;max-height:280px;object-fit:cover;border-radius:16px;display:block'>" +
+    "<div style='padding:10px 14px;display:flex;align-items:center;justify-content:space-between'>" +
+    "<span style='font-size:12px;color:var(--tx3)'>✅ Photo ready</span>" +
+    "<label for='fileIn' style='font-size:12px;font-weight:600;color:var(--saffron);cursor:pointer'>🔄 Change</label>" +
+    "</div>";
+    "<div class='prev-wrap'><img src='" + dataUrl + "' alt='Room preview'></div>" +
+    "<div class='prev-bar'><span class='prev-ok'>✅ Photo ready</span>" +
+    "<label for='fileIn' class='prev-chg'>🔄 Change photo</label></div>";
+}
+/* =========== SELECTORS =========== */
+document.getElementById("budgetOpts").addEventListener("click", function (e) {
+/* =============== SELECTORS =============== */
+document.getElementById("budgetOpts").addEventListener("click", function(e) {
+  var o = e.target.closest(".opt"); if (!o) return;
+  document.querySelectorAll(".opt").forEach(function (x) { x.classList.remove("on"); });
+  document.querySelectorAll(".opt").forEach(function(x) { x.classList.remove("on"); });
+  o.classList.add("on"); S.budget = parseInt(o.dataset.v);
+});
+document.getElementById("styleChips").addEventListener("click", function (e) {
+document.getElementById("styleChips").addEventListener("click", function(e) {
+  var c = e.target.closest(".chip"); if (!c) return;
+  document.querySelectorAll("#styleChips .chip").forEach(function (x) { x.classList.remove("on"); });
+  document.querySelectorAll("#styleChips .chip").forEach(function(x) { x.classList.remove("on"); });
+  c.classList.add("on"); S.style = c.dataset.v;
+});
+document.getElementById("roomChips").addEventListener("click", function (e) {
+document.getElementById("roomChips").addEventListener("click", function(e) {
+  var c = e.target.closest(".chip-sm"); if (!c) return;
+  document.querySelectorAll(".chip-sm").forEach(function (x) { x.classList.remove("on"); });
+  document.querySelectorAll(".chip-sm").forEach(function(x) { x.classList.remove("on"); });
+  c.classList.add("on"); S.room = c.dataset.v;
+});
+document.getElementById("notes").addEventListener("input", function () { S.notes = this.value; });
+document.getElementById("notes").addEventListener("input", function() { S.notes = this.value; });
+/* =========== LOADING STEPS =========== */
+/* =============== LOADING ANIMATION =============== */
+var stepTimer = null;
+function startSteps() {
+  var ids = ["s1", "s2", "s3", "s4"], i = 0;
+  ids.forEach(function (id) { document.getElementById(id).className = "step-row"; });
+  var ids = ["s1","s2","s3","s4"], i = 0;
+  ids.forEach(function(id) { document.getElementById(id).className = "step-row"; });
+  document.getElementById(ids[0]).className = "step-row act";
+  stepTimer = setInterval(function () {
+  stepTimer = setInterval(function() {
+    document.getElementById(ids[i]).className = "step-row done"; i++;
+    if (i < ids.length) document.getElementById(ids[i]).className = "step-row act";
+    else clearInterval(stepTimer);
+  }, 3200);
+  }, 400);
+}
+function stopSteps() {
+  clearInterval(stepTimer);
+  ["s1", "s2", "s3", "s4"].forEach(function (id) { document.getElementById(id).className = "step-row done"; });
+  ["s1","s2","s3","s4"].forEach(function(id) { document.getElementById(id).className = "step-row done"; });
+}
+/* =========== MAIN ANALYSE =========== */
+async function analyse() {
+  // Validations
+  if (!S.apiKey) {
+    showErr("Please enter your Claude API key above first.");
+    document.getElementById("apiKeyInput").focus();
+    return;
+  }
+  if (!S.img) {
+    showErr("Please upload a photo of your room first.");
+    return;
+  }
+/* =============== ANALYSE =============== */
+function analyse() {
+  if (!S.img) { showErr("Please upload a photo of your room first."); return; }
+  var btn = document.getElementById("analyseBtn");
+  var loader = document.getElementById("loader");
+  var results = document.getElementById("results");
+  var errBox = document.getElementById("errBox");
+  errBox.className = "err";
+  results.className = "results";
+  results.innerHTML = "";
+  errBox.className = "err"; results.className = "results"; results.innerHTML = "";
+  btn.disabled = true; btn.classList.add("busy");
+  document.getElementById("btnTxt").textContent = "Analysing...";
+  document.getElementById("btnTxt").textContent = "Building your plan...";
+  loader.className = "loader on";
+  startSteps();
+  setTimeout(function () { loader.scrollIntoView({ behavior: "smooth", block: "center" }); }, 80);
+  setTimeout(function() { loader.scrollIntoView({ behavior:"smooth", block:"center" }); }, 80);
+  var bf = fmtPlain(S.budget);
+  var prompt = `You are an expert Indian interior designer and home shopping assistant.
+Analyse the uploaded room photo carefully.
+USER REQUIREMENTS:
+- Room: ${S.room}
+- Budget: ${bf} (Indian Rupees, strict limit)
+- Style goal: ${S.style}
+- Notes: "${S.notes || "None"}"
+Return ONLY valid JSON, no markdown, no explanation:
+{
+  "room_analysis": "2 honest sentences about what you see - specific problems and opportunities",
+  "overall_vibe": "5-word current state",
+  "transformation_summary": "1 sentence on what this room becomes",
+  "total_cost": 0,
+  "free_diy": "One free action they can do RIGHT NOW",
+  "avoid": "One thing to avoid buying or doing",
+  "items": [
+    {
+      "rank": 1,
+      "name": "Specific product e.g. Warm LED Edison Bulb String 3m",
+      "category": "lighting",
+      "why": "Why this transforms the room most",
+      "estimated_price": 799,
+      "impact": "high",
+      "price_range": "Rs 600-1200",
+      "tip": "India-specific buying tip",
+      "search_queries": {
+        "amazon": "warm white LED string lights bedroom 3m",
+        "flipkart": "warm LED fairy lights room decoration",
+        "meesho": "led string lights warm white cheap"
+      }
+    }
+  ]
+}
+RULES:
+- 5 to 7 items, total_cost must be within ${bf}
+- For budgets under Rs5000: only decor, lighting, textiles, plants, organisation - no furniture
+- Prices must be real 2024 Indian market prices
+- Always include amazon, flipkart, meesho search queries for every item
+- Only include pepperfry/urbanladder for furniture items (budget > Rs5000)
+- Only include ikea for minimalist/scandi items
+- Search queries must be specific (include colour, size, material) — these are used directly in store search bars
+- Rank by visual impact biggest first
+- Omit store keys you would not use rather than leaving them empty`;
+  try {
+    var resp = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "x-api-key": S.apiKey,
+        "anthropic-dangerous-direct-browser-access": "true",
+        "anthropic-version": "2023-06-01"
+      },
+      body: JSON.stringify({
+        model: "claude-sonnet-4-20250514",
+        max_tokens: 2500,
+        messages: [{
+          role: "user",
+          content: [
+            { type: "image", source: { type: "base64", media_type: S.imgType, data: S.img } },
+            { type: "text", text: prompt }
+          ]
+        }]
+      })
+    });
+    if (!resp.ok) {
+      var et = await resp.text().catch(function () { return ""; });
+      var ed = {}; try { ed = JSON.parse(et); } catch (e2) {}
+      var em = "Error " + resp.status;
+      if (resp.status === 401) em = "Invalid API key. Please check your key and try again.";
+      else if (resp.status === 400) em = "Request error (400): " + (ed.error && ed.error.message ? ed.error.message : "Try a different photo format");
+      else if (resp.status === 429) em = "Too many requests. Please wait 30 seconds and try again.";
+      else if (resp.status === 529 || resp.status === 503) em = "Claude is busy right now. Please wait 10 seconds and try again.";
+      else if (ed.error && ed.error.message) em = ed.error.message;
+      throw new Error(em);
+    }
+    var data = await resp.json();
+    var raw = (data.content || []).filter(function (c) { return c.type === "text"; }).map(function (c) { return c.text; }).join("");
+    // Robust JSON extract
+    var str = raw.replace(/^```json\s*/i, "").replace(/^```\s*/, "").replace(/\s*```$/, "").trim();
+    var si = str.indexOf("{"), ei = str.lastIndexOf("}");
+    if (si < 0 || ei <= si) throw new Error("No JSON in response. Please try again.");
+    str = str.slice(si, ei + 1);
+    var plan;
+    try { plan = JSON.parse(str); }
+    catch (pe) {
+      var fixed = str.replace(/,\s*}/g, "}").replace(/,\s*]/g, "]");
+      try { plan = JSON.parse(fixed); }
+      catch (e3) { throw new Error("Could not parse AI response. Please try again."); }
+    }
+    if (!plan || !plan.items || !plan.items.length) throw new Error("Empty plan returned. Please try again.");
+  // Simulate analysis time for realistic feel
+  setTimeout(function() {
+    stopSteps();
+    setTimeout(function () {
+    var plan = buildPlan(S.room, S.style, S.budget);
+    setTimeout(function() {
+      loader.className = "loader";
+      btn.disabled = false; btn.classList.remove("busy");
+      document.getElementById("btnTxt").textContent = "✦ Analyse again";
+      document.getElementById("btnTxt").textContent = "✦ Analyse again with different options";
+      render(plan);
+    }, 300);
+  } catch (err) {
+    stopSteps();
+    loader.className = "loader";
+    btn.disabled = false; btn.classList.remove("busy");
+    document.getElementById("btnTxt").textContent = "✦ Analyse my room & get shopping links";
+    showErr(err.message || "Something went wrong. Please try again.");
+  }
+  }, 1800);
+}
+function showErr(msg) {
+  var b = document.getElementById("errBox");
+  b.textContent = msg;
+  b.className = "err on";
+  b.scrollIntoView({ behavior: "smooth", block: "center" });
+  b.textContent = msg; b.className = "err on";
+  b.scrollIntoView({ behavior:"smooth", block:"center" });
+}
+/* =========== RENDER RESULTS =========== */
+/* =============== RENDER RESULTS =============== */
+function render(plan) {
+  var results = document.getElementById("results");
+  results.className = "results on";
+  var total = plan.total_cost || plan.items.reduce(function (a, i) { return a + i.estimated_price; }, 0);
+  var total = plan.total_cost;
+  var pct = Math.min(100, Math.round((total / S.budget) * 100));
+  var remaining = Math.max(0, S.budget - total);
+  var h = "";
+  // ── Diagnosis Card ──
+  h += '<div class="rcard">' +
+    '<div class="rcard-hdr"><div class="rcard-ico" style="background:#FFF3E8">🔍</div><div>' +
+  // Diagnosis
+  h += '<div class="rcard"><div class="rcard-hdr"><div class="rcard-ico" style="background:#FFF3E8">🔍</div><div>' +
+    '<div class="rcard-title">Room diagnosis</div>' +
+    '<div class="rcard-sub">' + esc(plan.overall_vibe || "AI assessment") + '</div>' +
+    '</div></div><div class="rcard-body">' +
+    '<div class="analysis">' + esc(plan.room_analysis) + '</div>' +
+    '<div class="rcard-sub">' + esc(plan.overall_vibe) + '</div></div></div>' +
+    '<div class="rcard-body"><div class="analysis">' + esc(plan.room_analysis) + '</div>' +
+    '<div style="font-size:13px;color:var(--tx2);line-height:1.6;margin-bottom:8px">' +
+    '<strong style="color:var(--ink)">With ' + fmt(S.budget) + ':</strong> ' + esc(plan.transformation_summary) + '</div>';
+  if (plan.free_diy) {
+    h += '<div class="free-tip"><span>🆓</span><div><strong>Free right now:</strong> ' + esc(plan.free_diy) + '</div></div>';
+  }
+  if (plan.avoid) {
+    h += '<div class="avoid-box"><span>⚠️</span><div><strong>Avoid:</strong> ' + esc(plan.avoid) + '</div></div>';
+  }
+  if (plan.free_diy) h += '<div class="free-tip"><span>🆓</span><div><strong>Free right now:</strong> ' + esc(plan.free_diy) + '</div></div>';
+  if (plan.avoid) h += '<div class="avoid-box"><span>⚠️</span><div><strong>Avoid:</strong> ' + esc(plan.avoid) + '</div></div>';
+  h += '</div></div>';
+  // ── Budget Card ──
+  h += '<div class="rcard">' +
+    '<div class="rcard-hdr"><div class="rcard-ico" style="background:#E8F5EE">💰</div><div>' +
+  // Budget
+  h += '<div class="rcard"><div class="rcard-hdr"><div class="rcard-ico" style="background:#E8F5EE">💰</div><div>' +
+    '<div class="rcard-title">Budget breakdown</div>' +
+    '<div class="rcard-sub">' + plan.items.length + ' items · ' + fmt(total) + ' total</div>' +
+    '</div></div><div class="rcard-body">' +
+    '<div class="bbar-wrap">' +
+    '<div class="rcard-sub">' + plan.items.length + ' items · ' + fmt(total) + ' total</div></div></div>' +
+    '<div class="rcard-body"><div class="bbar-wrap">' +
+    '<div class="bbar-row"><span style="font-weight:600;font-size:13px">' + fmt(total) + ' planned</span>' +
+    '<span style="font-size:12px;color:var(--tx3)">' + fmt(S.budget) + ' budget</span></div>' +
+    '<div class="bbar-track"><div class="bbar-fill" style="width:' + pct + '%"></div></div>' +
+    '<div class="bbar-track"><div class="bbar-fill" style="width:0%"></div></div>' +
+    '<div class="bbar-meta"><span>' + pct + '% used</span>' +
+    '<strong style="color:var(--jade)">₹' + remaining.toLocaleString("en-IN") + ' remaining</strong></div>' +
+    '</div></div></div>';
+    '<strong style="color:var(--jade)">₹' + remaining.toLocaleString("en-IN") + ' remaining</strong></div></div></div></div>';
+  // ── Shopping List Card ──
+  h += '<div class="rcard">' +
+    '<div class="rcard-hdr"><div class="rcard-ico" style="background:#FFF0F6">🛒</div><div>' +
+  // Animate budget bar
+  setTimeout(function() {
+    var bar = document.querySelector(".bbar-fill");
+    if (bar) bar.style.width = pct + "%";
+  }, 100);
+  // Shopping list
+  h += '<div class="rcard"><div class="rcard-hdr"><div class="rcard-ico" style="background:#FFF0F6">🛒</div><div>' +
+    '<div class="rcard-title">Shopping list with live links</div>' +
+    '<div class="rcard-sub">Tap any item → then tap a store to search &amp; buy</div>' +
+    '</div></div><div class="rcard-body"><div class="item-list">';
+    '<div class="rcard-sub">Tap any item → then tap a store to search &amp; buy</div></div></div>' +
+    '<div class="rcard-body"><div class="item-list">';
+  plan.items.forEach(function (item, idx) {
+  plan.items.forEach(function(item, idx) {
+    var imp = item.impact || "medium";
+    var sq = item.search_queries || {};
+    var storeLinks = "";
+    STORES.forEach(function (store) {
+    STORES.forEach(function(store) {
+      var q = sq[store.id];
+      if (!q || q.length < 3) return;
+      var url = store.url + encodeURIComponent(q);
+      storeLinks +=
+        '<a class="shop-btn" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' +
+        '<div class="store-logo" style="background:' + store.bg + '">' + store.name.substring(0, 2) + '</div>' +
+        '<div class="store-logo" style="background:' + store.bg + '">' + store.abbr + '</div>' +
+        '<div class="store-info"><div class="store-name">' + esc(store.name) + '</div>' +
+        '<div class="store-q">' + esc(q) + '</div></div>' +
+        '<div class="store-price">' + (item.price_range ? esc(item.price_range) : fmt(item.estimated_price)) + '</div>' +
+        '<div class="store-price">' + esc(item.price_range || fmt(item.estimated_price)) + '</div>' +
+        '<div class="store-arr">→</div></a>';
+    });
+    var impClass = imp === "high" ? "tag-h" : imp === "medium" ? "tag-m" : "tag-l";
+    var impLabel = imp === "high" ? "High impact" : imp === "medium" ? "Medium impact" : "Nice to have";
+    var impLabel = imp === "high" ? "🔥 High impact" : imp === "medium" ? "✨ Medium impact" : "🌿 Nice to have";
+    h += '<div class="item ' + imp + '" id="itm' + idx + '">' +
+      '<div class="item-hdr" onclick="tog(' + idx + ')">' +
+      '<div class="item-num">' + item.rank + '</div>' +
+      '<div class="item-name">' + esc(item.name) + '</div>' +
+      '<div class="item-cost">' + fmt(item.estimated_price) + '</div>' +
+      '<div class="item-chev">▼</div></div>' +
+      '<div class="item-body">' +
+      '<div class="item-why">' + esc(item.why) + '</div>' +
+      '<div class="tags"><span class="tag ' + impClass + '">' + impLabel + '</span>' +
+      '<span class="tag tag-c">' + esc(item.category) + '</span></div>';
+    if (item.tip) {
+      h += '<div class="item-tip"><span>💡</span><div><strong>Tip:</strong> ' + esc(item.tip) + '</div></div>';
+    }
+    h += '<div class="shop-grid">' +
+      (storeLinks || '<div style="font-size:12px;color:var(--tx3);padding:8px 0">Search online for: ' + esc(item.name) + '</div>') +
+      '</div></div></div>';
+    if (item.tip) h += '<div class="item-tip"><span>💡</span><div><strong>Tip:</strong> ' + esc(item.tip) + '</div></div>';
+    h += '<div class="shop-grid">' + storeLinks + '</div></div></div>';
+  });
+  h += '</div></div></div>';
+  // ── Footer Notes ──
+  h += '<div class="note"><span>ℹ️</span><div>Links open live search results on each platform. Prices shown are estimates — actual prices may vary. All links redirect directly to each store\'s search page.</div></div>';
+  h += '<div class="note"><span>ℹ️</span><div>Clicking a store button opens a live search on that platform with the exact product query. Prices shown are estimated ranges — actual prices may vary by seller and availability.</div></div>';
+  h += '<div class="share">' +
+    '<button class="share-btn" onclick="copyList()">📋 Copy list</button>' +
+    '<button class="share-btn" id="copyBtn" onclick="copyList()">📋 Copy list</button>' +
+    '<button class="share-btn" onclick="shareWhatsApp()">💬 WhatsApp</button>' +
+    '<button class="share-btn" onclick="window.print()">🖨️ Print</button></div>';
+  results.innerHTML = h;
+  setTimeout(function () { tog(0); }, 250);
+  results.scrollIntoView({ behavior: "smooth", block: "start" });
+  setTimeout(function() { tog(0); }, 300);
+  results.scrollIntoView({ behavior:"smooth", block:"start" });
+}
+/* =========== TOGGLE ITEMS =========== */
+/* =============== TOGGLE / SHARE =============== */
+function tog(idx) {
+  var el = document.getElementById("itm" + idx);
+  if (!el) return;
+  var was = el.classList.contains("open");
+  document.querySelectorAll(".item.open").forEach(function (x) { x.classList.remove("open"); });
+  document.querySelectorAll(".item.open").forEach(function(x) { x.classList.remove("open"); });
+  if (!was) el.classList.add("open");
+}
+/* =========== COPY / SHARE =========== */
+function copyList() {
+  var names = document.querySelectorAll(".item-name");
+  var costs = document.querySelectorAll(".item-cost");
+  var lines = ["🏠 GharBadlo Room Makeover Plan", "=".repeat(30), ""];
+  names.forEach(function (el, i) {
+  var lines = ["🏠 GharBadlo Room Makeover Plan", "━".repeat(28), ""];
+  names.forEach(function(el, i) {
+    lines.push((i + 1) + ". " + el.textContent + " — " + (costs[i] ? costs[i].textContent : ""));
+  });
+  lines.push("", "Budget: " + fmt(S.budget), "Generated by GharBadlo AI");
+  lines.push("", "💰 Budget: " + fmt(S.budget), "🎨 Style: " + S.style, "", "Generated by GharBadlo");
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(lines.join("\n")).then(function () {
+      var btns = document.querySelectorAll(".share-btn");
+      if (btns[0]) { var o = btns[0].innerHTML; btns[0].textContent = "✅ Copied!"; setTimeout(function () { btns[0].innerHTML = o; }, 2000); }
+    navigator.clipboard.writeText(lines.join("\n")).then(function() {
+      var btn = document.getElementById("copyBtn");
+      if (btn) { btn.textContent = "✅ Copied!"; setTimeout(function() { btn.innerHTML = "📋 Copy list"; }, 2000); }
+    });
+  }
+}
+function shareWhatsApp() {
+  var names = document.querySelectorAll(".item-name");
+  var costs = document.querySelectorAll(".item-cost");
+  var lines = ["🏠 *GharBadlo Room Makeover Plan*", ""];
+  names.forEach(function (el, i) {
+  names.forEach(function(el, i) {
+    lines.push((i + 1) + ". " + el.textContent + " — " + (costs[i] ? costs[i].textContent : ""));
+  });
+  lines.push("", "Budget: " + fmt(S.budget));
+  var url = "https://wa.me/?text=" + encodeURIComponent(lines.join("\n"));
+  window.open(url, "_blank");
+  lines.push("", "💰 Budget: " + fmt(S.budget), "🎨 Style: " + S.style);
+  window.open("https://wa.me/?text=" + encodeURIComponent(lines.join("\n")), "_blank");
+}
+</script>
+</body>
+</html>
